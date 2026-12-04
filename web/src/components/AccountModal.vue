@@ -6,6 +6,7 @@ import { NTab, NTabs } from 'naive-ui/es/tabs'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import CaptureLogin from '@/components/CaptureLogin.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import BaseTextarea from '@/components/ui/BaseTextarea.vue'
 import { runWxLoginStatusPoll } from '@/utils/wx-login-poll'
@@ -19,7 +20,7 @@ const emit = defineEmits(['close', 'saved'])
 
 const loading = ref(false)
 const errorMessage = ref('')
-const activeLoginTab = ref<'code' | 'wx_qr' | 'qq_qr'>('code')
+const activeLoginTab = ref<'code' | 'wx_qr' | 'qq_qr' | 'capture'>('code')
 const loginSettingsLoaded = ref(false)
 const loginSettings = ref({
   wechatQrLogin: true,
@@ -695,6 +696,7 @@ onBeforeUnmount(() => {
         </div>
 
         <NTabs v-if="loginSettingsLoaded" v-model:value="activeLoginTab" class="mb-4" type="line">
+          <NTab name="capture">抓包登录</NTab>
           <NTab name="code">
             输入 Code 登录
           </NTab>
@@ -705,6 +707,8 @@ onBeforeUnmount(() => {
             QQ扫码登录
           </NTab>
         </NTabs>
+
+        <CaptureLogin v-if="show && activeLoginTab === 'capture'" @captured="code => { form.code = code.code; form.platform = code.platform; activeLoginTab = 'code' }" />
 
         <div v-if="activeLoginTab === 'code'" class="space-y-4">
           <BaseInput

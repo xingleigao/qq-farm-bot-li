@@ -15,6 +15,7 @@ const { createModuleLogger } = require('../../services/logger');
 
 const { createAdminContext } = require('./context');
 const { mountAuthRoutes } = require('./auth-routes');
+const { mountCaptureRoutes } = require('./capture-routes');
 const { mountAccountRoutes } = require('./account-routes');
 const { mountFarmRoutes } = require('./farm-routes');
 const { mountFriendRoutes } = require('./friend-routes');
@@ -148,6 +149,7 @@ function startAdminServer(dataProvider: any): void {
     app.use('/game-config', express.static(getResourcePath('gameConfig')));
 
     // Mount route modules
+    mountCaptureRoutes(app, ctx);
     mountAuthRoutes(app, ctx);
     mountWxLoginRoutes(app, ctx);
     mountQqLoginRoutes(app, ctx);

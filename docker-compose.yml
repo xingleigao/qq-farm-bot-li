@@ -12,6 +12,7 @@ services:
     restart: unless-stopped
     ports:
       - "3007:3007"
+      - "${CAPTURE_PORT:-18000}:18000"
     depends_on:
       session-host:
         condition: service_healthy
